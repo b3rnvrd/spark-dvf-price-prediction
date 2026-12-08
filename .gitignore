@@ -1,0 +1,12 @@
+data/
+mlruns/
+mlartifacts/
+spark-warehouse/
+metastore_db/
+derby.log
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+venv/
+.env
+.DS_Store
