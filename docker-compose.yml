@@ -19,6 +19,7 @@ services:
 
   mongo:
     image: mongo:8
+    command: ["--wiredTigerCacheSizeGB", "1.5"]   # leave memory for Spark
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
@@ -51,7 +52,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       MONGO_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/?authSource=admin
-      SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-6g}
+      SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-4g}
     ports:
       - "8888:8888"
       - "4040:4040"

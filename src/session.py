@@ -19,9 +19,12 @@ def path(*parts: str) -> str:
     return str(PARQUET.joinpath(*parts))
 
 
-def get_spark(app_name: str) -> SparkSession:
-    return (SparkSession.builder
-            .appName(app_name)
-            .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "6g"))
-            .config("spark.sql.shuffle.partitions", os.environ.get("SPARK_SHUFFLE_PARTITIONS", "64"))
-            .getOrCreate())
+def get_spark(app_name: str, packages: list[str] | None = None) -> SparkSession:
+    """Spark session; `packages` are Maven coordinates downloaded at startup (JDBC driver, connectors)."""
+    builder = (SparkSession.builder
+               .appName(app_name)
+               .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "4g"))
+               .config("spark.sql.shuffle.partitions", os.environ.get("SPARK_SHUFFLE_PARTITIONS", "64")))
+    if packages:
+        builder = builder.config("spark.jars.packages", ",".join(packages))
+    return builder.getOrCreate()
