@@ -3,6 +3,7 @@ name: spark-dvf
 services:
   postgres:
     image: pgvector/pgvector:pg17
+    shm_size: 2gb   # parallel index builds (HNSW) use shared memory; Docker's default is 64 MB
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
