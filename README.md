@@ -8,7 +8,7 @@ Course project for CSC 5066 (Big Data Platforms), Télécom SudParis.
 ## Data
 
 [DVF géolocalisées](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees), French open data published by the DGFiP (Etalab geolocated version).
-Raw data is not versioned: notebook `01_ingestion` downloads it to Google Drive.
+Raw data is not versioned: notebook `01_ingestion` downloads it to `data/raw/` (git-ignored).
 
 ## Stack
 
@@ -24,7 +24,7 @@ Raw data is not versioned: notebook `01_ingestion` downloads it to Google Drive.
 
 ## Local stack
 
-Notebooks 01 to 04 run on Google Colab (no install needed). The storage, vector search and MLOps layers run locally with Docker:
+Everything runs locally with Docker, except the RAPIDS GPU benchmark (Google Colab):
 
 | Service | Image | URL |
 |---|---|---|
@@ -46,13 +46,27 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Spark runs inside the Jupyter container, so no local Java or Python setup is needed. The repo is mounted at `/home/jovyan/work`; Parquet outputs from Colab go in `data/parquet/` (git-ignored).
+Spark runs inside the Jupyter container, so no local Java or Python setup is needed. The repo is mounted at `/home/jovyan/work`: open the notebooks from Jupyter (http://localhost:8888), they write their outputs to `data/parquet/` (git-ignored).
+Spark driver memory is set by `SPARK_DRIVER_MEMORY` in `.env` (default 6g): give Docker Desktop at least 2 GB more than that.
+
+## Project layout
+
+```
+├── 0X_*.ipynb          notebooks, run in order
+├── src/session.py      shared paths and Spark session
+├── infra/postgres/     database init script
+├── data/               raw files and Parquet outputs (git-ignored)
+└── secrets/            hashing salt (git-ignored)
+```
 
 ## Notebooks
 
 | # | Notebook | Content |
 |---|---|---|
 | 01 | `01_ingestion.ipynb` | Download, Spark read, first look, partitioned Parquet |
+| 02 | `02_pseudonymization.ipynb` | Data minimization: identifier suppression, salted hash of the transaction ID |
+| 03 | `03_cleaning.ipynb` | One row per dwelling sale, price per m², outlier filtering |
+| 04 | `04_anonymization.ipynb` | Local generalization, k-anonymity (k = 5), commune aggregate table |
 
 ## Results
 
