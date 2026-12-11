@@ -47,7 +47,7 @@ pip install -r requirements.txt
 ```
 
 Spark runs inside the Jupyter container, so no local Java or Python setup is needed. The repo is mounted at `/home/jovyan/work`: open the notebooks from Jupyter (http://localhost:8888), they write their outputs to `data/parquet/` (git-ignored).
-Spark driver memory is set by `SPARK_DRIVER_MEMORY` in `.env` (default 6g): give Docker Desktop at least 2 GB more than that.
+Spark driver memory is set by `SPARK_DRIVER_MEMORY` in `.env` (default 4g). The whole stack fits in about 11 GB of Docker memory; run one notebook at a time (each one stops its Spark session at the end).
 
 ## Project layout
 
@@ -67,6 +67,7 @@ Spark driver memory is set by `SPARK_DRIVER_MEMORY` in `.env` (default 6g): give
 | 02 | `02_pseudonymization.ipynb` | Data minimization: identifier suppression, salted hash of the transaction ID |
 | 03 | `03_cleaning.ipynb` | One row per dwelling sale, price per m², outlier filtering |
 | 04 | `04_anonymization.ipynb` | Local generalization, k-anonymity (k = 5), commune aggregate table |
+| 05 | `05_storage.ipynb` | Transactions as documents in MongoDB, anonymous dataset and communes in PostgreSQL (JDBC), pushed-down queries |
 
 ## Results
 
