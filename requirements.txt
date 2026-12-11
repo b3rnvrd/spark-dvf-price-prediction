@@ -1,0 +1,12 @@
+# Local (host) tooling: data checks, database clients, plots.
+# Spark itself runs in the Docker "spark" service (Java 17 included).
+pandas
+pyarrow
+matplotlib
+plotly
+psycopg[binary]
+pgvector
+pymongo
+mlflow
+jupyterlab
+ipykernel
