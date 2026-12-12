@@ -71,6 +71,7 @@ Spark driver memory is set by `SPARK_DRIVER_MEMORY` in `.env` (default 4g). The 
 | 06 | `06_modeling.ipynb` | Spark MLlib: Linear Regression, Random Forest, GBT with cross-validation, MLflow tracking and model registry |
 | 07 | `07_vector_search.ipynb` | pgvector: comparable sales with an HNSW index, kNN price estimate compared with the GBT model |
 | 08 | `08_rapids_benchmark.ipynb` | Google Colab (T4 GPU): Spark vs pandas / scikit-learn vs RAPIDS cuDF / cuML |
+| 09 | `09_visualizations.ipynb` | Charts of prices, communes, departments and model errors (Spark aggregations, matplotlib), saved to `figures/` |
 
 Notebook 08 runs on Google Colab. Export the anonymized dataset to a single Parquet file (`data/dvf_anon.parquet`), upload it to a `spark-dvf-price-prediction` folder in Google Drive, then open the notebook in Colab with a GPU runtime.
 
